@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>🔐 Enkripsi & Dekripsi - Caesar + Vigenere + XOR Cipher</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1a73e8, #0f9d58);
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: #fff;
+            padding: 30px 40px;
+            width: 100%;
+            max-width: 650px;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 0.8s ease;
+        }
+        h2 {
+            text-align: center;
+            color: #1a73e8;
+            margin-bottom: 20px;
+        }
+        label {
+            font-weight: 600;
+            display: block;
+            margin-top: 10px;
+            color: #333;
+        }
+        textarea, input {
+            width: 100%;
+            padding: 10px 12px;
+            margin-top: 5px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+        }
+        textarea:focus, input:focus {
+            border-color: #1a73e8;
+            outline: none;
+            box-shadow: 0 0 4px rgba(26, 115, 232, 0.3);
+        }
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            margin-top: 15px;
+            gap: 10px;
+        }
+        button {
+            background: #1a73e8;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0f59c2;
+            transform: translateY(-2px);
+        }
+        .result {
+            margin-top: 25px;
+            background: #f8faff;
+            border-left: 5px solid #1a73e8;
+            padding: 15px 20px;
+            border-radius: 10px;
+            font-family: Consolas, monospace;
+            color: #222;
+            animation: fadeInUp 0.6s ease;
+        }
+        .result strong { color: #1a73e8; }
+        footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 13px;
+            color: #666;
+        }
+        @keyframes fadeIn {
+            from {opacity: 0; transform: scale(0.95);}
+            to {opacity: 1; transform: scale(1);}
+        }
+        @keyframes fadeInUp {
+            from {opacity: 0; transform: translateY(10px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🔐 Kombinasi Caesar + Vigenere + XOR Cipher</h2>
+        <form method="POST">
+            <label for="text">Teks:</label>
+            <textarea id="text" name="text" rows="4" placeholder="Masukkan teks yang ingin dienkripsi atau didekripsi..." required></textarea>
+
+            <label for="caesar_key">Kunci Caesar (angka):</label>
+            <input type="number" id="caesar_key" name="caesar_key" placeholder="Contoh: 3" required>
+
+            <label for="vigenere_key">Kunci Vigenere (kata):</label>
+            <input type="text" id="vigenere_key" name="vigenere_key" placeholder="Contoh: KUNCI" required>
+
+            <label for="xor_key">Kunci XOR (kata):</label>
+            <input type="text" id="xor_key" name="xor_key" placeholder="Contoh: RAHASIA" required>
+
+            <div class="btn-group">
+                <button type="submit" name="mode" value="encrypt">🔒 Enkripsi</button>
+                <button type="submit" name="mode" value="decrypt" style="background:#34a853;">🔓 Dekripsi</button>
+            </div>
+        </form>
+
+        {% if result %}
+        <div class="result">
+            <strong>Hasil {{ 'Enkripsi' if mode == 'encrypt' else 'Dekripsi' }}:</strong><br><br>
+            {{ result }}
+        </div>
+        {% endif %}
+        
+        <footer>
+            Ujian Tengah Semester <b>Kriptografi</b> 💻
+        </footer>
+    </div>
+</body>
+</html>
